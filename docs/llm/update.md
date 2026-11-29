@@ -16,3 +16,4 @@ Mem:           3.7Gi       1.3Gi       140Mi        59Mi       2.6Gi       2.4Gi
 Swap:          975Mi       611Mi       364Mi
 System Storage
 1.5G	.
+```
