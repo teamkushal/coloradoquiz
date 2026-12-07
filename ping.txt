@@ -2,223 +2,27 @@ ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hi
 
 ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681401.769141] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=11.7 ms
-[1796681401.780873] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=11.4 ms
-[1796681401.791955] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=10.5 ms
-[1796681401.803637] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=11.2 ms
-[1796681401.814691] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=11.0 ms
-[1796681401.832253] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=17.4 ms
-[1796681401.840520] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=14.6 ms
-[1796681401.850701] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=10.1 ms
-[1796681401.863257] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=11.6 ms
-[1796681401.875818] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=12.2 ms
-[1796681401.885980] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=10.3 ms
-[1796681401.898572] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=10.9 ms
-[1796681401.911975] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=12.3 ms
-[1796681401.922864] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=11.1 ms
-[1796681401.934666] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=10.9 ms
-[1796681401.948863] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=13.0 ms
-[1796681401.967453] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=19.6 ms
-[1796681401.975840] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=15.8 ms
-[1796681401.991724] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=15.8 ms
-[1796681402.000200] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=11.2 ms
+[1796685001.640730] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=12.6 ms
+[1796685001.663891] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=22.7 ms
+[1796685001.671025] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=16.7 ms
+[1796685001.690263] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=19.2 ms
+[1796685001.700364] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=15.2 ms
+[1796685001.719767] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=19.2 ms
+[1796685001.729645] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=14.0 ms
+[1796685001.749042] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=18.5 ms
+[1796685001.759184] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=13.5 ms
+[1796685001.778462] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=17.8 ms
+[1796685001.788615] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=12.8 ms
+[1796685001.807855] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=17.0 ms
+[1796685001.817957] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=12.0 ms
+[1796685001.838127] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=17.2 ms
+[1796685001.847306] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=11.3 ms
+[1796685001.867471] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=16.4 ms
+[1796685001.876790] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=10.6 ms
+[1796685001.896864] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=16.7 ms
+[1796685001.907004] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=12.7 ms
+[1796685001.926395] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=17.1 ms
 
 --- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 232ms
-rtt min/avg/max/mdev = 10.066/12.627/19.555/2.557 ms, pipe 2, ipg/ewma 12.187/13.190 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681402.546469] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=18.8 ms
-[1796681402.566489] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=19.8 ms
-[1796681402.576557] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=10.8 ms
-[1796681402.595862] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=12.1 ms
-[1796681402.615279] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=14.5 ms
-[1796681402.635423] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=17.7 ms
-[1796681402.645578] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=10.7 ms
-[1796681402.664905] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=14.0 ms
-[1796681402.684163] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=17.3 ms
-[1796681402.694264] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=11.3 ms
-[1796681402.713500] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=15.5 ms
-[1796681402.723663] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=10.6 ms
-[1796681402.743804] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=15.7 ms
-[1796681402.753949] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=10.7 ms
-[1796681402.772906] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=15.7 ms
-[1796681402.783303] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=11.9 ms
-[1796681402.802684] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=17.3 ms
-[1796681402.812739] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=13.3 ms
-[1796681402.832099] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=18.7 ms
-[1796681402.842160] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=14.6 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 300ms
-rtt min/avg/max/mdev = 10.552/14.545/19.842/2.969 ms, pipe 2, ipg/ewma 15.784/14.944 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681409.290444] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=16.8 ms
-[1796681409.309755] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=19.2 ms
-[1796681409.319816] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=12.1 ms
-[1796681409.339944] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=16.3 ms
-[1796681409.359263] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=19.5 ms
-[1796681409.368521] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=12.4 ms
-[1796681409.388678] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=16.6 ms
-[1796681409.398741] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=10.5 ms
-[1796681409.418129] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=13.9 ms
-[1796681409.437349] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=18.2 ms
-[1796681409.447650] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=13.3 ms
-[1796681409.467756] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=18.4 ms
-[1796681409.476992] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=12.6 ms
-[1796681409.497119] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=17.7 ms
-[1796681409.506388] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=11.8 ms
-[1796681409.526517] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=17.0 ms
-[1796681409.536608] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=12.0 ms
-[1796681409.555923] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=16.3 ms
-[1796681409.566026] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=11.3 ms
-[1796681409.585408] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=15.7 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 296ms
-rtt min/avg/max/mdev = 10.521/15.080/19.484/2.804 ms, pipe 2, ipg/ewma 15.584/14.806 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681427.021285] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=11.7 ms
-[1796681427.066553] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=45.0 ms
-[1796681427.100206] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=66.6 ms
-[1796681427.102715] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=57.0 ms
-[1796681427.109396] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=51.5 ms
-[1796681427.126184] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=49.5 ms
-[1796681427.131207] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=38.4 ms
-[1796681427.162342] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=38.7 ms
-[1796681427.191760] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=34.4 ms
-[1796681427.219457] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=27.9 ms
-[1796681427.247244] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=22.7 ms
-[1796681427.267405] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=10.9 ms
-[1796681427.312599] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=26.0 ms
-[1796681427.337797] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=22.2 ms
-[1796681427.363069] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=19.5 ms
-[1796681427.385801] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=15.2 ms
-[1796681427.405867] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=10.3 ms
-[1796681427.444443] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=24.4 ms
-[1796681427.459661] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=15.5 ms
-[1796681427.477490] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=10.3 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 458ms
-rtt min/avg/max/mdev = 10.289/29.884/66.572/16.551 ms, pipe 5, ipg/ewma 24.085/21.077 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681437.068207] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=12.8 ms
-[1796681437.087509] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=19.1 ms
-[1796681437.097657] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=16.1 ms
-[1796681437.116935] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=19.3 ms
-[1796681437.126988] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=15.2 ms
-[1796681437.147114] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=20.1 ms
-[1796681437.156365] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=14.2 ms
-[1796681437.176534] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=19.4 ms
-[1796681437.185879] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=13.6 ms
-[1796681437.206027] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=18.7 ms
-[1796681437.216044] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=13.6 ms
-[1796681437.235382] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=17.0 ms
-[1796681437.245500] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=11.0 ms
-[1796681437.264903] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=15.4 ms
-[1796681437.274910] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=10.3 ms
-[1796681437.294232] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=14.6 ms
-[1796681437.314377] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=19.8 ms
-[1796681437.323580] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=13.9 ms
-[1796681437.343732] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=19.0 ms
-[1796681437.354047] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=14.2 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 284ms
-rtt min/avg/max/mdev = 10.318/15.861/20.062/2.941 ms, pipe 2, ipg/ewma 14.971/15.391 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681449.049271] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=14.4 ms
-[1796681449.064287] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=14.9 ms
-[1796681449.076821] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=13.3 ms
-[1796681449.090176] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=12.7 ms
-[1796681449.107454] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=15.9 ms
-[1796681449.121044] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=15.5 ms
-[1796681449.136305] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=15.7 ms
-[1796681449.148013] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=12.8 ms
-[1796681449.160456] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=11.3 ms
-[1796681449.174941] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=11.7 ms
-[1796681449.188389] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=11.1 ms
-[1796681449.202620] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=12.4 ms
-[1796681449.215990] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=12.8 ms
-[1796681449.228221] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=12.0 ms
-[1796681449.244562] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=15.4 ms
-[1796681449.256333] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=14.0 ms
-[1796681449.269451] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=13.7 ms
-[1796681449.282502] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=12.9 ms
-[1796681449.298131] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=15.5 ms
-[1796681449.306894] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=11.1 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 261ms
-rtt min/avg/max/mdev = 11.139/13.453/15.936/1.580 ms, pipe 2, ipg/ewma 13.732/13.348 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681463.184103] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=18.6 ms
-[1796681463.204241] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=19.7 ms
-[1796681463.223591] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=20.0 ms
-[1796681463.242904] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=19.5 ms
-[1796681463.262941] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=20.1 ms
-[1796681463.273155] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=11.1 ms
-[1796681463.292538] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=12.4 ms
-[1796681463.312587] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=15.5 ms
-[1796681463.331825] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=17.7 ms
-[1796681463.342042] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=10.8 ms
-[1796681463.361258] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=14.1 ms
-[1796681463.380677] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=17.5 ms
-[1796681463.390793] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=11.5 ms
-[1796681463.410965] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=15.6 ms
-[1796681463.430264] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=18.9 ms
-[1796681463.440333] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=12.9 ms
-[1796681463.459605] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=16.2 ms
-[1796681463.479795] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=20.2 ms
-[1796681463.489968] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=14.2 ms
-[1796681463.509257] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=17.4 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 326ms
-rtt min/avg/max/mdev = 10.835/16.191/20.184/3.160 ms, pipe 2, ipg/ewma 17.175/16.211 ms
-ping: sock4.fd: 3 (socktype: SOCK_DGRAM), sock6.fd: 4 (socktype: SOCK_DGRAM), hints.ai_family: AF_UNSPEC
-
-ai->ai_family: AF_INET, ai->ai_canonname: '8.8.8.8'
-PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
-[1796681463.568069] 64 bytes from 8.8.8.8: icmp_seq=1 ttl=119 time=20.0 ms
-[1796681464.562720] 64 bytes from 8.8.8.8: icmp_seq=2 ttl=119 time=14.1 ms
-[1796681465.594764] 64 bytes from 8.8.8.8: icmp_seq=3 ttl=119 time=44.9 ms
-[1796681466.566033] 64 bytes from 8.8.8.8: icmp_seq=4 ttl=119 time=15.1 ms
-[1796681467.570965] 64 bytes from 8.8.8.8: icmp_seq=5 ttl=119 time=18.8 ms
-[1796681468.565871] 64 bytes from 8.8.8.8: icmp_seq=6 ttl=119 time=11.8 ms
-[1796681469.569999] 64 bytes from 8.8.8.8: icmp_seq=7 ttl=119 time=14.0 ms
-[1796681470.574074] 64 bytes from 8.8.8.8: icmp_seq=8 ttl=119 time=17.4 ms
-[1796681471.569077] 64 bytes from 8.8.8.8: icmp_seq=9 ttl=119 time=10.9 ms
-[1796681472.576764] 64 bytes from 8.8.8.8: icmp_seq=10 ttl=119 time=16.6 ms
-[1796681473.581468] 64 bytes from 8.8.8.8: icmp_seq=11 ttl=119 time=19.4 ms
-[1796681474.575563] 64 bytes from 8.8.8.8: icmp_seq=12 ttl=119 time=12.0 ms
-[1796681475.583865] 64 bytes from 8.8.8.8: icmp_seq=13 ttl=119 time=19.3 ms
-[1796681476.577878] 64 bytes from 8.8.8.8: icmp_seq=14 ttl=119 time=11.9 ms
-[1796681477.578710] 64 bytes from 8.8.8.8: icmp_seq=15 ttl=119 time=10.7 ms
-[1796681478.582816] 64 bytes from 8.8.8.8: icmp_seq=16 ttl=119 time=13.0 ms
-[1796681479.586081] 64 bytes from 8.8.8.8: icmp_seq=17 ttl=119 time=15.1 ms
-[1796681480.590180] 64 bytes from 8.8.8.8: icmp_seq=18 ttl=119 time=17.9 ms
-[1796681481.584206] 64 bytes from 8.8.8.8: icmp_seq=19 ttl=119 time=11.6 ms
-[1796681482.589218] 64 bytes from 8.8.8.8: icmp_seq=20 ttl=119 time=14.9 ms
-
---- 8.8.8.8 ping statistics ---
-20 packets transmitted, 20 received, 0% packet loss, time 19026ms
-rtt min/avg/max/mdev = 10.669/16.458/44.885/7.167 ms
+20 packets transmitted, 20 received, 0% packet loss, time 281ms
+rtt min/avg/max/mdev = 10.639/15.662/22.704/3.064 ms, pipe 2, ipg/ewma 14.794/14.841 ms
