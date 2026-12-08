@@ -17,3 +17,4 @@ Swap:          975Mi       491Mi       484Mi
 System Storage
 1.5G	.
 ```
+```bash
