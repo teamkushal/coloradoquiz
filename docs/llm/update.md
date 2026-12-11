@@ -73,3 +73,32 @@ caniuse-lite has been successfully updated
 No target browser changes
 ```
 ```bash
+yarn run v1.22.22
+$ ng build --configuration production
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+❯ Building...
+✔ Building...
+Initial chunk files | Names                    |  Raw size | Estimated transfer size
+main-WHME625J.js    | main                     | 339.04 kB |                91.53 kB
+styles-AX2II72J.css | styles                   |   8.05 kB |                 1.31 kB
+
+                    | Initial total            | 347.09 kB |                92.85 kB
+
+Lazy chunk files    | Names                    |  Raw size | Estimated transfer size
+chunk-vHZno131.js   | -                        | 108.70 kB |                21.79 kB
+chunk-14V8Hmyp.js   | browser                  |  69.30 kB |                17.89 kB
+chunk-CMsj3-V7.js   | quiz-component           |  56.36 kB |                13.84 kB
+chunk-DqaItOvC.js   | -                        |  30.16 kB |                 7.67 kB
+chunk-dfm6K2Ww.js   | -                        |  24.26 kB |                 5.80 kB
+chunk-tLnUsOuG.js   | key-industries-component |   3.76 kB |                 1.18 kB
+chunk-ozp0rLNI.js   | news-component           |   3.33 kB |                 1.41 kB
+chunk-D-M9ylXM.js   | home-component           |   1.41 kB |               677 bytes
+chunk-Ie_9xe3b.js   | loader-io-component      | 305 bytes |               305 bytes
+chunk-BsHSHCou.js   | playground-component     | 245 bytes |               245 bytes
+
+Application bundle generation complete. [6.536 seconds] - 2026-12-11T13:10:31.044Z
+
+Output location: /home/kushal/src/angular/coloradoquiz/public
+
+Done in 8.25s.
+```
