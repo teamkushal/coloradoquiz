@@ -17,3 +17,4 @@ Swap:          975Mi       975Mi       940Ki
 System Storage
 1.5G	.
 ```
+```bash
