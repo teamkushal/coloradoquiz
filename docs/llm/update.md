@@ -61,3 +61,17 @@ yarn install v1.22.22
 success Already up-to-date.
 Done in 0.33s.
 ```
+```bash
+Registry latest:         1.0.30001835
+Installed version:       1.0.30001835
+caniuse-lite is up to date
+caniuse-lite has been successfully updated
+
+No target browser changes
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+```
+```bash
