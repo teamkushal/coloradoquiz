@@ -1,28 +1,43 @@
-<mat-toolbar color="primary">
+<mat-toolbar>
   <a routerLink="/">Home</a>
   <app-menu />
-  <caption>{{ startTime() | date: 'mediumTime' }}</caption>
+  <span class="start-time">{{ startTime() | date: 'mediumTime' }}</span>
 </mat-toolbar>
 
-<mat-card>
-  <article>
-    <h1>{{ quiz().title | uppercase }}</h1>
-    <p>{{ quiz().description }}</p>
-    <p>Your score so far: {{ scorePercentage() | number: '1.0-0' }} out of 100.</p>
+@if (quiz.hasValue()) {
+  <mat-card>
+    <article>
+      <h1>{{ quiz.value().title | uppercase }}</h1>
+      <p>{{ quiz.value().description }}</p>
+      <p>Your score so far: {{ scorePercentage() | number: '1.0-0' }} out of 100.</p>
 
-    <mat-stepper orientation="vertical">
-      @for (question of quiz().questions; track question.id) {
-        <mat-step>
-          <h2>{{ question.question }}</h2>
-          @for (option of question.options; track option.label) {
-            <div class="button-container">
-              <button mat-raised-button color="primary" (click)="onClick(question.id, option)">
-                {{ option.label }}. {{ option.text }}
-              </button>
-            </div>
-          }
-        </mat-step>
-      }
-    </mat-stepper>
+      <mat-stepper orientation="vertical">
+        <ng-template matStepperIcon="edit">✓</ng-template>
+        @for (question of quiz.value().questions; track question.id) {
+          <mat-step
+            [label]="'Question ' + ($index + 1)"
+            [completed]="answeredCorrectly(question.id)"
+          >
+            <h2>{{ question.question }}</h2>
+            @for (option of question.options; track option.label) {
+              <div class="button-container">
+                <button matButton="elevated" (click)="answer(question.id, option)">
+                  {{ option.label }}. {{ option.text }}
+                </button>
+              </div>
+            }
+          </mat-step>
+        }
+      </mat-stepper>
+    </article>
+  </mat-card>
+} @else if (quiz.error()) {
+  <article class="page-message">
+    <h1>This quiz could not be loaded</h1>
+    <p>It may not exist, or you may be offline.</p>
+    <p>
+      <button matButton="elevated" (click)="quiz.reload()">Try again</button>
+    </p>
+    <p><a routerLink="/">Go to the home page</a></p>
   </article>
-</mat-card>
+}

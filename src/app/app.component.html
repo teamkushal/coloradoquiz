@@ -1,3 +1,11 @@
 <app-loading />
-<div class="earth-block"></div>
+<div class="earth-block" aria-hidden="true"></div>
+<div class="update-banner" role="status">
+  @if (updateMessage(); as message) {
+    <p>
+      {{ message }}
+      <button type="button" (click)="reload()">Reload</button>
+    </p>
+  }
+</div>
 <router-outlet />

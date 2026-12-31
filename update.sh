@@ -18,10 +18,13 @@
 #   • Logs unit-test output to locallog/fedoratest.md (as before).
 #   • Appends network probes to ping.txt (as before).
 #   • Upgrades Node to the latest LTS, installs the global @angular/cli + yarn,
-#     records `ng version`, installs deps, runs `ng update`, refreshes the
-#     browserslist DB, builds for production, runs the unit tests, bumps the
-#     patch version, runs export.sh to refresh docs/llm/dump.txt, then rebases
-#     from and pushes to origin on the current branch.
+#     records `ng version`, installs deps, runs `ng update`, upgrades every other
+#     dependency, refreshes the browserslist DB, builds for production, runs the
+#     unit tests, bumps the patch version, runs export.sh to refresh
+#     docs/llm/dump.txt, then rebases from and pushes to origin on the current
+#     branch.
+#   • If the build or the tests fail with the upgraded dependencies, puts the
+#     previous ones back and tries again.
 #
 # ERROR-HANDLING NOTE:
 #   This script intentionally does NOT use `set -e`. Like the original, it is a
@@ -29,6 +32,8 @@
 #   proceeds to the final push, even if an individual step (a flaky test, a
 #   build warning treated as an error, an unreachable ping host, etc.) fails.
 #   Fallible commands are individually guarded with `|| true`.
+#   A failed build or failed tests are reported at the end, in the run log and
+#   through a non-zero exit code. CI runs the same checks before it deploys.
 # =============================================================================
 
 # ---------------------------------------------------------------------------
@@ -160,6 +165,27 @@ install_use_lts() {
     esac
 }
 
+build_app() {
+    md_code bash
+    time yarn run ng build --configuration production >> "$LOG" 2>&1
+    BUILD_STATUS=$?
+    md_endcode
+}
+
+# NO_COLOR keeps terminal escape codes out of the log.
+unit_tests() {
+    printf '```bash\n' > "$TEST_LOG"
+    time NO_COLOR=1 yarn run ng test --no-watch >> "$TEST_LOG" 2>&1
+    TEST_STATUS=$?
+    printf '```\n' >> "$TEST_LOG"
+}
+
+# Puts back the package.json and yarn.lock saved before the upgrade in step 4b.
+restore_deps() {
+    cp "$DEPS_BACKUP/package.json" "$DEPS_BACKUP/yarn.lock" .
+    yarn install --frozen-lockfile || true
+}
+
 run_export() {
     if [[ -f "$EXPORT_SH" ]]; then
         note "running export.sh (refresh ${UPDATE_LOG_REL%/*}/dump.txt)"
@@ -231,6 +257,22 @@ time yarn run ng update "${NG_UPDATE_PKGS[@]}" || true
 gc "end prepare to update angular"
 
 # ===========================================================================
+# 4b. Upgrade everything `ng update` leaves alone (Vitest, Playwright, ESLint,
+#     jsdom, RxJS, fonts, ...), including new major versions. `--peer` holds back
+#     versions that Angular does not support yet, such as TypeScript 7.
+# ===========================================================================
+DEPS_BACKUP="$(mktemp -d)"
+trap 'rm -rf "$DEPS_BACKUP"' EXIT
+cp package.json yarn.lock "$DEPS_BACKUP/"
+time npx --yes npm-check-updates@latest --upgrade --peer || true
+# `yarn upgrade` refuses to run until the lockfile matches package.json.
+if ! { yarn install --non-interactive && time yarn upgrade --non-interactive; }; then
+    note "dependency upgrade failed: going back to the previous versions"
+    restore_deps
+fi
+gc "upgrade other dependencies"
+
+# ===========================================================================
 # 5. Refresh the browserslist DB
 # ===========================================================================
 md_code bash
@@ -240,29 +282,33 @@ md_endcode
 # ===========================================================================
 # 6. Production build
 # ===========================================================================
-md_code bash
 ping_probe
 gc "begin prepare to build angular"
-time yarn run ng build --configuration production >> "$LOG" 2>&1 || true
-md_endcode
+build_app
 gc "end prepare to build angular"
 
 # ===========================================================================
-# 7. Unit tests (logged to the test log).
-#    NOTE: `ng test` can run Karma in watch mode unless your angular.json /
-#    karma.conf disables it; the command is kept identical to the original.
+# 7. Unit tests (logged to the test log)
 # ===========================================================================
-printf '```bash\n' > "$TEST_LOG"
 ping_probe
 gc "begin prepare to unit test angular"
-time yarn run ng test >> "$TEST_LOG" || true
-printf '```\n' >> "$TEST_LOG"
+unit_tests
 ping_probe
 gc "end prepare to unit test angular"
+
+if (( BUILD_STATUS || TEST_STATUS )) && ! cmp -s yarn.lock "$DEPS_BACKUP/yarn.lock"; then
+    note "build or tests failed: going back to the previous dependencies"
+    restore_deps
+    build_app
+    unit_tests
+    gc "go back to the previous dependencies"
+fi
 
 # ===========================================================================
 # 8. Version bump, context dump, and publish on the CURRENT branch
 # ===========================================================================
+RESULT="build: $( (( BUILD_STATUS )) && echo FAILED || echo ok ), unit tests: $( (( TEST_STATUS )) && echo FAILED || echo ok )"
+md "$RESULT"
 date >> "$LOG"
 ping_final
 # NOTE: in Yarn Classic, `yarn version --patch` wants a clean tree and makes
@@ -282,4 +328,5 @@ else
     git push origin "$CURRENT_BRANCH" || true
 fi
 
-note "done."
+note "done. ${RESULT}"
+exit $(( BUILD_STATUS || TEST_STATUS ))

@@ -1,33 +1,53 @@
-<article>
-  <h1>{{ news().title | titlecase }}</h1>
-  <p>
-    Published on
-    <time [attr.datetime]="news().dateCreated" [title]="news().dateCreated | date: 'long'">
-      {{ news().dateCreated | date }}
-    </time>.
-  </p>
+<mat-toolbar>
+  <a routerLink="/">Home</a>
+  <app-menu />
+</mat-toolbar>
 
-  @for (newsItem of news().newsItems; track newsItem.id) {
-    <section>
-      <mat-card>
-        <mat-card-header>
-          <div mat-card-avatar>
-            <img [src]="newsItem.thumbnail" [alt]="newsItem.title" />
-          </div>
-          <mat-card-title>{{ newsItem.title }}</mat-card-title>
-          <mat-card-subtitle>{{ newsItem.summary }}</mat-card-subtitle>
-        </mat-card-header>
-        <img mat-card-image [src]="newsItem.poster" [alt]="newsItem.posterAltText" />
-        <mat-card-content>
-          @for (paragraph of newsItem.fullText; track $index) {
-            <p>{{ paragraph }}</p>
-          }
-        </mat-card-content>
-        <mat-card-actions>
-          <button mat-raised-button color="primary" (click)="like(newsItem)">LIKE</button>
-          <button mat-raised-button color="accent" (click)="share(newsItem)">SHARE</button>
-        </mat-card-actions>
-      </mat-card>
-    </section>
-  }
-</article>
+@if (news.hasValue()) {
+  <article>
+    <h1>{{ news.value().title | titlecase }}</h1>
+    <p>
+      Published on
+      <time
+        [attr.datetime]="news.value().dateCreated"
+        [title]="news.value().dateCreated | date: 'long'"
+        >{{ news.value().dateCreated | date }}</time>.
+    </p>
+
+    @for (newsItem of news.value().newsItems; track newsItem.id) {
+      <section>
+        <mat-card>
+          <mat-card-header>
+            <img mat-card-avatar [src]="newsItem.thumbnail" alt="" />
+            <mat-card-title>{{ newsItem.title }}</mat-card-title>
+            <mat-card-subtitle>{{ newsItem.summary }}</mat-card-subtitle>
+          </mat-card-header>
+          <img
+            mat-card-image
+            class="poster"
+            [src]="newsItem.poster"
+            [alt]="newsItem.posterAltText"
+          />
+          <mat-card-content>
+            @for (paragraph of newsItem.fullText; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </mat-card-content>
+          <mat-card-actions>
+            <button matButton="elevated" (click)="like(newsItem)">LIKE</button>
+            <button matButton="elevated" (click)="share(newsItem)">SHARE</button>
+          </mat-card-actions>
+        </mat-card>
+      </section>
+    }
+  </article>
+} @else if (news.error()) {
+  <article class="page-message">
+    <h1>This news page could not be loaded</h1>
+    <p>It may not exist, or you may be offline.</p>
+    <p>
+      <button matButton="elevated" (click)="news.reload()">Try again</button>
+    </p>
+    <p><a routerLink="/">Go to the home page</a></p>
+  </article>
+}

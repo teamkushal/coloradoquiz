@@ -8,5 +8,6 @@ export interface Ipinforesponse {
   org: string;
   postal: string;
   timezone: string;
-  lastupdated: Date;
+  /** ISO timestamp of when the lookup was made. */
+  lastupdated: string;
 }

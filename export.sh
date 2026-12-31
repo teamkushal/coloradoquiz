@@ -144,6 +144,15 @@ file_mime() {
 }
 
 # ---------------------------------------------------------------------------
+#    Helper: does the file hold binary data? Looks at the bytes themselves,
+#    because `file` guesses from content: it calls fedoratest.md, which starts
+#    with a code fence, a "Dyalog APL transfer" and so hid the test results.
+# ---------------------------------------------------------------------------
+is_binary() {
+    [[ -s "$1" ]] && ! grep -qI '' "$1"
+}
+
+# ---------------------------------------------------------------------------
 # 7. Build the tree view using 'tree' if available, else pure bash fallback
 # ---------------------------------------------------------------------------
 build_tree() {
@@ -346,7 +355,7 @@ for rel_path in "${ALL_FILES[@]}"; do
     || [[ "$file_type" == image/* ]] \
     || [[ "$file_type" == audio/* ]] \
     || [[ "$file_type" == video/* ]] \
-    || ! file --brief "$abs_path" 2>/dev/null | grep -qi 'text\|script\|xml\|json\|yaml\|svg\|source\|empty'; then
+    || is_binary "$abs_path"; then
         printf '[Binary file — content omitted. Size: %s, SHA-256: %s]\n' \
             "$(human_size "$file_size")" "$file_sha"
     else

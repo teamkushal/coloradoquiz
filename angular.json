@@ -12,7 +12,10 @@
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss",
-          "changeDetection": "OnPush"
+          "type": "component"
+        },
+        "@schematics/angular:service": {
+          "type": "service"
         }
       },
       "root": "",
@@ -41,13 +44,18 @@
                 "glob": "manifest.webmanifest",
                 "input": "src",
                 "output": "."
+              },
+              {
+                "glob": "loaderio-*.txt",
+                "input": "src",
+                "output": "."
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/roboto/index.css",
               "src/styles.scss"
             ],
-            "scripts": [],
-            "serviceWorker": "ngsw-config.json"
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -63,7 +71,8 @@
                   "maximumError": "8kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,
@@ -93,6 +102,12 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "buildTarget": "::development"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["src/**/*.ts", "src/app/**/*.html"]
           }
         }
       }

@@ -1,41 +1,42 @@
+:host {
+  display: block;
+}
+
 .earth-block {
   position: fixed;
   width: 450px;
   height: 450px;
   margin: 3em auto;
-  transition: transform 200ms linear;
   animation: rotate 8s linear infinite;
-  color: #000;
   border-radius: 50%;
   background: url(/assets/images/globe.svg) 0 0 repeat;
   box-shadow: inset 20px 0 80px 6px rgb(211 211 211);
   background-size: cover;
-  transform-style: preserve-3d;
   right: -100px;
   top: -100px;
-  z-index: 0;
+  // Decoration only: stay behind the page and never swallow a tap.
+  z-index: -1;
+  pointer-events: none;
 
-  :before {
+  &::before,
+  &::after {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     content: '';
-    opacity: 0.2;
     border-radius: 50%;
-    background: radial-gradient(circle at 100px 100px, #fff, #fff);
+  }
 
-    :after {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      content: '';
-      border-radius: 50%;
-      box-shadow: -50px 15px 50px 10px rgb(223 223 223 / 90%) inset;
-    }
+  &::before {
+    opacity: 0.2;
+    background: #fff;
+  }
+
+  &::after {
+    box-shadow: -50px 15px 50px 10px rgb(223 223 223 / 90%) inset;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 }
 
@@ -46,5 +47,20 @@
 
   100% {
     background-position: 900px 0;
+  }
+}
+
+// In the page flow at the top, so it covers neither the toolbar nor the answer pop-ups.
+.update-banner {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  p {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
   }
 }

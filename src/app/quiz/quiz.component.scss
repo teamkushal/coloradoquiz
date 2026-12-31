@@ -1,22 +1,22 @@
+article {
+  padding: 0 1rem;
+}
+
 .button-container {
   display: grid;
-  grid-template-columns: 1fr;
-  grid-gap: 20px;
   grid-auto-rows: minmax(100px, auto);
 
   button {
     margin: 0.5rem;
+    // Long answers wrap on narrow screens, so let the button grow with them.
+    height: auto;
+    min-height: 40px;
+    padding-block: 0.5rem;
+    align-self: start;
     white-space: pre-wrap;
   }
 }
 
-mat-toolbar {
-  a {
-    color: unset;
-    padding: 0 1rem;
-  }
-}
-
-caption {
+.start-time {
   font-size: 0.8rem;
 }

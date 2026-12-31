@@ -1,40 +1,45 @@
 import { DatePipe, TitleCasePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { MatButtonModule } from '@angular/material/button';
+import { Component, computed, effect, inject, input } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatToolbar } from '@angular/material/toolbar';
 import { Title } from '@angular/platform-browser';
-import { map, switchMap, tap } from 'rxjs';
+import { RouterLink } from '@angular/router';
+import { MenuComponent } from '../menu/menu.component';
 import { NewsItem } from '../news-item';
 import { NewsService } from '../news.service';
 
 @Component({
   selector: 'app-news',
-  imports: [DatePipe, TitleCasePipe, MatButtonModule, MatCardModule],
+  imports: [
+    DatePipe,
+    TitleCasePipe,
+    RouterLink,
+    MatButton,
+    MatCardModule,
+    MatToolbar,
+    MenuComponent,
+  ],
   templateUrl: './news.component.html',
   styleUrl: './news.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NewsComponent {
-  private readonly api = inject(NewsService);
   private readonly snackBar = inject(MatSnackBar);
   private readonly titleService = inject(Title);
 
   /** Bound from the `:title` route parameter via `withComponentInputBinding()`. */
   readonly title = input<string>();
 
-  readonly news = toSignal(
-    toObservable(this.title).pipe(
-      map((title) => title ?? 'top-stories'),
-      switchMap((subject) =>
-        this.api
-          .getNews(subject)
-          .pipe(tap((news) => this.titleService.setTitle(`News | ${news.title}`))),
-      ),
-    ),
-    { initialValue: NewsService.placeholder() },
-  );
+  readonly news = inject(NewsService).news(computed(() => this.title() ?? 'top-stories'));
+
+  constructor() {
+    effect(() => {
+      if (this.news.hasValue()) {
+        this.titleService.setTitle(`News | ${this.news.value().title}`);
+      }
+    });
+  }
 
   like(newsItem: NewsItem): void {
     this.openSnackBar(`Pretend that you have liked ${newsItem.title}.`, 'Swell!', 3);

@@ -1,23 +1,14 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { httpResource, HttpResourceRef } from '@angular/common/http';
+import { Service } from '@angular/core';
 import { News } from './news';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class NewsService {
-  private readonly http = inject(HttpClient);
-  private readonly baseUrl = '/assets/news';
-
-  /** Placeholder shown while the real news JSON is loading. */
-  static placeholder(): News {
-    return {
-      title: 'Top stories',
-      dateCreated: new Date().toISOString(),
-      newsItems: [],
-    };
-  }
-
-  getNews(subject = 'top-stories', baseUrl: string = this.baseUrl): Observable<News> {
-    return this.http.get<News>(`${baseUrl}/${subject}.json`);
+  /**
+   * A news feed that reloads whenever `subject` changes.
+   * Must be called in an injection context, such as a component field.
+   */
+  news(subject: () => string): HttpResourceRef<News | undefined> {
+    return httpResource<News>(() => `/assets/news/${encodeURIComponent(subject())}.json`);
   }
 }

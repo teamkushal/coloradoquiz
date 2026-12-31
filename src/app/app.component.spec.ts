@@ -1,43 +1,59 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
 import { AppComponent } from './app.component';
 import { HandleUnrecoverableStateService } from './handle-unrecoverable-state.service';
 import { IpinfoService } from './ipinfo.service';
 import { PromptUpdateService } from './prompt-update.service';
 
 describe('AppComponent', () => {
-  const ipInfo = { getIpAddress: vi.fn(() => of({ ip: '203.0.113.1', country: 'US' })) };
-  const promptUpdate = { checkForUpdates: vi.fn() };
+  const ensureCached = vi.fn();
+  const updateReady = signal(false);
+  const unrecoverable = signal(false);
 
-  beforeEach(async () => {
-    ipInfo.getIpAddress.mockClear();
-    localStorage.clear();
-    await TestBed.configureTestingModule({
-      imports: [AppComponent],
+  beforeEach(() => {
+    ensureCached.mockClear();
+    updateReady.set(false);
+    unrecoverable.set(false);
+    TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
-        { provide: IpinfoService, useValue: ipInfo },
-        { provide: PromptUpdateService, useValue: promptUpdate },
-        { provide: HandleUnrecoverableStateService, useValue: {} },
+        { provide: IpinfoService, useValue: { ensureCached } },
+        { provide: PromptUpdateService, useValue: { updateReady } },
+        { provide: HandleUnrecoverableStateService, useValue: { unrecoverable } },
       ],
-    }).compileComponents();
+    });
   });
 
-  it('creates the root component', () => {
+  async function render() {
     const fixture = TestBed.createComponent(AppComponent);
-    expect(fixture.componentInstance).toBeTruthy();
+    await fixture.whenStable();
+    const element: HTMLElement = fixture.nativeElement;
+    return { fixture, banner: () => element.querySelector('.update-banner')?.textContent?.trim() };
+  }
+
+  it('looks up the IP details on start', async () => {
+    await render();
+    expect(ensureCached).toHaveBeenCalledTimes(1);
   });
 
-  it('fetches and caches IP information when none is stored', () => {
-    TestBed.createComponent(AppComponent);
-    expect(ipInfo.getIpAddress).toHaveBeenCalledTimes(1);
-    expect(localStorage.getItem('ipInformation')).not.toBeNull();
+  it('shows no banner while the app is current', async () => {
+    const { banner } = await render();
+    expect(banner()).toBe('');
   });
 
-  it('does not fetch IP information when it is already cached', () => {
-    localStorage.setItem('ipInformation', JSON.stringify({ ip: 'cached' }));
-    TestBed.createComponent(AppComponent);
-    expect(ipInfo.getIpAddress).not.toHaveBeenCalled();
+  it('offers a reload when a new version is ready', async () => {
+    const { fixture, banner } = await render();
+    updateReady.set(true);
+    await fixture.whenStable();
+    expect(banner()).toContain('A new version of Colorado Quiz is ready.');
+    expect(banner()).toContain('Reload');
+  });
+
+  it('asks for a reload when the service worker cannot recover', async () => {
+    const { fixture, banner } = await render();
+    unrecoverable.set(true);
+    await fixture.whenStable();
+    expect(banner()).toContain('needs to be reloaded');
   });
 });

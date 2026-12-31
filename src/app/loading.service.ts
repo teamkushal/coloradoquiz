@@ -1,11 +1,11 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, signal, Service } from '@angular/core';
 
 /**
  * Tracks the number of in-flight HTTP requests and exposes a single derived
  * `loading` signal. Counting (rather than a plain boolean) keeps the spinner
  * visible while multiple requests overlap.
  */
-@Injectable({ providedIn: 'root' })
+@Service()
 export class LoadingService {
   private readonly inFlight = signal(0);
 

@@ -6,9 +6,29 @@
       "**/.*",
       "**/node_modules/**"
     ],
-    "rewrites": [
+    "headers": [
+      {
+        "regex": "^/([^.]*|index\\.html|ngsw\\.json|ngsw-worker\\.js|manifest\\.webmanifest)$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
       {
         "source": "**",
+        "headers": [
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "regex": "^/[^.]*$",
         "destination": "/index.html"
       }
     ]

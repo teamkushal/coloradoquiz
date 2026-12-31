@@ -1,21 +1,32 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ApplicationRef, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
-
 import { QuizService } from './quiz.service';
-import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 describe('QuizService', () => {
-  let service: QuizService;
+  let backend: HttpTestingController;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-    imports: [],
-    providers: [provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
-});
-    service = TestBed.inject(QuizService);
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    backend = TestBed.inject(HttpTestingController);
   });
 
-  it('should be created', () => {
-    expect(service).toBeTruthy();
+  it('loads the subject and reloads when it changes', async () => {
+    const subject = signal('us-history');
+    const resource = TestBed.runInInjectionContext(() => TestBed.inject(QuizService).quiz(subject));
+
+    TestBed.tick();
+    backend.expectOne('/assets/quiz/us-history.json').flush({ title: 'First' });
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(resource.value()?.title).toBe('First');
+
+    subject.set('us-civics');
+    TestBed.tick();
+    backend.expectOne('/assets/quiz/us-civics.json').flush({ title: 'Second' });
+    await TestBed.inject(ApplicationRef).whenStable();
+    expect(resource.value()?.title).toBe('Second');
   });
 });

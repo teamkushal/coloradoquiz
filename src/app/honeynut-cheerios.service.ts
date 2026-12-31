@@ -1,39 +1,32 @@
-import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpContext } from '@angular/common/http';
+import { inject, Service } from '@angular/core';
 import { HoneynutCheeriosRequest } from './honeynut-cheerios-request';
-import { HoneynutCheeriosRequestData } from './honeynut-cheerios-request-data';
-import { Ipinforesponse } from './ipinforesponse';
+import { IpinfoService } from './ipinfo.service';
+import { SHOW_LOADING } from './loading-interceptor';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class HoneynutCheeriosService {
   private readonly http = inject(HttpClient);
+  private readonly ipinfo = inject(IpinfoService);
   private readonly endpoint = 'https://honeynutcheerios.2w7sp317.workers.dev/';
 
-  createReal(
-    mydata: string,
-    currentUrl: string,
-    referringUrl: string,
-    ipinfo: Ipinforesponse,
-  ): HoneynutCheeriosRequest {
-    const data: HoneynutCheeriosRequestData = { ipinfo, mydata };
-    return {
-      ipaddress: ipinfo.ip,
-      country: ipinfo.country,
-      currentUrl: currentUrl ?? '',
-      referringUrl: referringUrl ?? '',
-      data,
-    };
-  }
-
+  /** Sends a telemetry event. Skipped when the visitor's IP details are not known yet. */
   submit(mydata: string, currentUrl: string, referringUrl: string): void {
-    const ipinfoString = localStorage.getItem('ipInformation');
-    if (!ipinfoString) {
+    const ipinfo = this.ipinfo.cached();
+    if (!ipinfo) {
       return;
     }
-    const ipinfo = JSON.parse(ipinfoString) as Ipinforesponse;
-    const body = this.createReal(mydata, currentUrl, referringUrl, ipinfo);
-    this.http.post(this.endpoint, body).subscribe({
-      error: (error) => console.error('Telemetry submission failed', error),
-    });
+    const body: HoneynutCheeriosRequest = {
+      ipaddress: ipinfo.ip,
+      country: ipinfo.country,
+      currentUrl,
+      referringUrl,
+      data: { ipinfo, mydata },
+    };
+    this.http
+      .post(this.endpoint, body, { context: new HttpContext().set(SHOW_LOADING, false) })
+      .subscribe({
+        error: (error) => console.error('Telemetry submission failed', error),
+      });
   }
 }
