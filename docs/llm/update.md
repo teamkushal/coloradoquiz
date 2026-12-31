@@ -78,3 +78,11 @@ warning Workspaces can only be enabled in private projects.
 [4/4] Building fresh packages...
 Done in 13.75s.
 ```
+```bash
+Registry latest:         1.0.30001835
+Installed version:       1.0.30001835
+caniuse-lite is up to date
+caniuse-lite has been successfully updated
+
+No target browser changes
+```
