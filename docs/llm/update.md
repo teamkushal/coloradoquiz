@@ -68,3 +68,38 @@ caniuse-lite has been successfully updated
 
 No target browser changes
 ```
+```bash
+yarn run v1.22.22
+$ ng build --configuration production
+❯ Building...
+✔ Building...
+Initial chunk files | Names                    |  Raw size | Estimated transfer size
+main-BHNMPDGQ.js    | main                     | 344.08 kB |                93.07 kB
+styles-BMXUVI5C.css | styles                   |  11.91 kB |                 2.13 kB
+
+                    | Initial total            | 355.99 kB |                95.20 kB
+
+Lazy chunk files    | Names                    |  Raw size | Estimated transfer size
+chunk-FztIQn-B.js   | -                        | 138.48 kB |                27.79 kB
+chunk-DY-F5d-9.js   | quiz-component           |  56.63 kB |                13.98 kB
+chunk-Cx0_6Ug7.js   | -                        |  23.36 kB |                 5.43 kB
+chunk-DgOdvSiq.js   | -                        |  17.90 kB |                 6.06 kB
+chunk-BHXRzt7d.js   | monitoring               |  16.91 kB |                 5.92 kB
+chunk-Cd-wWEGh.js   | agent-session            |  10.19 kB |                 3.60 kB
+chunk-CmFq7JFP.js   | index                    |   7.05 kB |                 2.06 kB
+chunk-BQVkGN2X.js   | index                    |   6.51 kB |                 2.59 kB
+chunk-qepMM7I5.js   | -                        |   5.94 kB |                 2.11 kB
+chunk-BsurH9Tv.js   | -                        |   5.61 kB |                 2.33 kB
+chunk-C11NahPV.js   | -                        |   4.67 kB |                 2.09 kB
+chunk-Dh07PDbb.js   | index                    |   4.46 kB |                 1.70 kB
+chunk-yRhTkNxN.js   | key-industries-component |   3.76 kB |                 1.17 kB
+chunk-CDFiEyWP.js   | -                        |   3.72 kB |                 1.58 kB
+chunk-C5U_nFvE.js   | news-component           |   3.54 kB |                 1.51 kB
+...and 17 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [5.008 seconds] - 2027-01-01T14:10:48.409Z
+
+Output location: /home/kushal/src/angular/coloradoquiz/public
+
+Done in 6.30s.
+```
